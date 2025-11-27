@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Dashboard</h1>
+  <p>Resumo das tuas finanças pessoais.</p>
+
+  <form method="GET" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label for="data_inicio" class="form-label">Data início</label>
+      <input type="date" id="data_inicio" name="data_inicio" class="form-control" value="{{ data_inicio }}">
+    </div>
+    <div class="col-md-4">
+      <label for="data_fim" class="form-label">Data fim</label>
+      <input type="date" id="data_fim" name="data_fim" class="form-control" value="{{ data_fim }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+    </div>
+  </form>
+
+  <!-- Cartões de resumo -->
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card text-bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">💰 Receitas do mês</h5>
+          <p class="card-text fs-4">{{ receitas_mes }} €</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-bg-danger mb-3">
+        <div class="card-body">
+          <h5 class="card-title">💸 Despesas do mês</h5>
+          <p class="card-text fs-4">{{ despesas_mes }} €</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-bg-info mb-3">
+        <div class="card-body">
+          <h5 class="card-title">📊 Saldo atual</h5>
+          <p class="card-text fs-4">{{ saldo_atual }} €</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráficos responsivos -->
+  <div class="row mt-4">
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Distribuição das Despesas</h5>
+          <canvas id="graficoDespesas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Evolução Mensal do Saldo</h5>
+          <canvas id="graficoEvolucao"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-12 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Receitas vs Despesas</h5>
+          <canvas id="graficoComparacao"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">🛠️ Projetos</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Objetivo (€)</th>
+                <th>Saldo (€)</th>
+                <th>Progresso</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in projetos %}
+              <tr>
+                <td>{{ p.nome }}</td>
+                <td>{{ "%.2f"|format(p.objetivo) }}</td>
+                <td>{{ "%.2f"|format(p.saldo) }}</td>
+                <td>
+                  {% set progresso = (p.saldo / p.objetivo * 100) if p.objetivo else 0 %}
+                  <div class="progress" style="height: 20px;">
+                    <div class="progress-bar bg-success" role="progressbar"
+                         style="width: {{ progresso }}%">
+                      {{ "%.0f"|format(progresso) }}%
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4">Sem projetos criados.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 col-md-12 mb-4">
+  <div class="card h-100">
+    <div class="card-body">
+      <h5 class="card-title">Distribuição dos Projetos</h5>
+      <canvas id="graficoProjetos"></canvas>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Gráfico de pizza
+    new Chart(document.getElementById('graficoDespesas'), {
+      type: 'pie',
+      data: {
+        labels: {{ categorias|tojson }},
+        datasets: [{
+          data: {{ valores|tojson }},
+          backgroundColor: ['#ff6384','#36a2eb','#ffcd56','#4bc0c0','#9966ff','#ff9f40']
+        }]
+      }
+    });
+
+    // Gráfico de linha
+    new Chart(document.getElementById('graficoEvolucao'), {
+      type: 'line',
+      data: {
+        labels: {{ meses|tojson }},
+        datasets: [{
+          label: 'Saldo Mensal (€)',
+          data: {{ saldos|tojson }},
+          borderColor: '#36a2eb',
+          backgroundColor: 'rgba(54,162,235,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Gráfico de barras
+    new Chart(document.getElementById('graficoComparacao'), {
+      type: 'bar',
+      data: {
+        labels: {{ meses|tojson }},
+        datasets: [
+          { label: 'Receitas (€)', data: {{ receitas|tojson }}, backgroundColor: '#4bc0c0' },
+          { label: 'Despesas (€)', data: {{ despesas|tojson }}, backgroundColor: '#ff6384' }
+        ]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+  // Gráfico de barras dos projetos
+    new Chart(document.getElementById('graficoProjetos'), {
+      type: 'bar',
+      data: {
+        labels: {{ projetos|map(attribute='nome')|list|tojson }},
+        datasets: [{
+          label: 'Saldo Atual (€)',
+          data: {{ projetos|map(attribute='saldo')|list|tojson }},
+          backgroundColor: '#36a2eb'
+        },
+        {
+          label: 'Objetivo (€)',
+          data: {{ projetos|map(attribute='objetivo')|list|tojson }},
+          backgroundColor: '#ffcd56'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+
+  </script>
+{% endblock %}

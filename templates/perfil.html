@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Perfil do Utilizador</h1>
+  <p>Aqui podes ver e editar os teus dados pessoais.</p>
+  <a href="{{ url_for('alterar_password') }}" class="btn btn-outline-warning">Alterar Password</a>
+  
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Gestão de Transações</h1>
+  <p>Aqui vais poder adicionar, consultar, editar e eliminar as tuas Transações.</p>
+
+  <!-- Botão para adicionar nova transação -->
+  <a href="{{ url_for('adicionar_transacao') }}" class="btn btn-primary">Adicionar Nova Transação</a>
+
+  <!-- Tabela de transações -->
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Categoria</th>
+        <th>Tipo</th>
+        <th>Valor (€)</th>
+        <th>Descrição</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for transacao in transacoes %}
+      <tr>
+        <td>{{ transacao.data_transacao }}</td>
+        <td>{{ transacao.categoria }}</td>
+        <td>{{ transacao.tipo }}</td>
+        <td>{{ "%.2f"|format(transacao.valor) }}</td>
+        <td>{{ transacao.descricao }}</td>
+        <td>
+          <a href="{{ url_for('editar_transacao', id_transacao=transacao.id_transacao) }}" class="btn btn-warning btn-sm">Editar</a>
+          <form action="{{ url_for('eliminar_transacao', id_transacao=transacao.id_transacao) }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem a certeza que deseja eliminar esta transação?');">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6">Ainda não existem transações registadas.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

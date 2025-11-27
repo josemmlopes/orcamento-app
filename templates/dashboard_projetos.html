@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Resumo de Projetos</h1>
+
+  <h3>Projetos Ativos</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Objetivo (€)</th>
+        <th>Saldo Atual (€)</th>
+        <th>Progresso</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for projeto in projetos %}
+      <tr>
+        <td>{{ projeto.nome }}</td>
+        <td>{{ "%.2f"|format(projeto.objetivo) }}</td>
+        <td>{{ "%.2f"|format(projeto.saldo) }}</td>
+        <td>
+          {% set progresso = (projeto.saldo / projeto.objetivo * 100) if projeto.objetivo else 0 %}
+          <div class="progress" style="height: 20px;">
+            <div class="progress-bar bg-success" role="progressbar"
+                 style="width: {{ progresso }}%">
+              {{ "%.0f"|format(progresso) }}%
+            </div>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Ainda não existem projetos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Últimos Movimentos</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Projeto</th>
+        <th>Valor (€)</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for movimento in ultimos_movimentos %}
+      <tr>
+        <td>{{ movimento.projeto }}</td>
+        <td>{{ "%.2f"|format(movimento.valor) }}</td>
+        <td>{{ movimento.data_movimento.strftime("%d-%m-%Y %H:%M") }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3">Ainda não existem movimentos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

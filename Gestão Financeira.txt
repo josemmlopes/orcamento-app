@@ -1,0 +1,82 @@
+Gestão de Finanças Pessoais
+
+https://www.organizze.com.br/blog/educacao-financeira/orcamento-pessoal
+
+https://www.mobills.com.br/blog/planejamento-financeiro/orcamento-pessoal/
+
+
+
+Para criar um orçamento pessoal, deve registrar todas as suas receitas e despesas, separando-as em fixas, variáveis e extras para identificar para onde vai o dinheiro. Em seguida, analise os dados para cortar gastos desnecessários, definir metas financeiras e acompanhar o orçamento regularmente para mantê-lo em dia. 
+1. Mapeie suas finanças
+Anote todas as receitas: Registre de forma detalhada todo o dinheiro que entra, como salário, rendas extras ou investimentos. Se a sua renda for variável, calcule uma média dos últimos meses.
+Liste todas as despesas: Anote tudo que sai da sua conta, desde as contas fixas (aluguel, luz, água, mensalidades) até as variáveis (supermercado, lazer, transporte) e as pontuais (presentes, consertos). 
+2. Analise e ajuste seu orçamento
+Separe as despesas por categorias: Divida os gastos em fixos, variáveis e extras para entender onde o dinheiro está sendo gasto. Isso ajuda a identificar o que pode ser cortado ou reduzido.
+Corte gastos supérfluos: Reveja as despesas e identifique o que pode ser cortado ou reduzido, como serviços pouco usados ou compras desnecessárias.
+Defina metas financeiras: Estabeleça objetivos claros para se manter motivado, como a compra de um bem, uma viagem ou a formação de uma reserva de emergência. Calcule quanto precisa economizar e em quanto tempo pretende alcançar a meta. 
+3. Acompanhe e mantenha o orçamento
+Use ferramentas: Utilize uma planilha, caderno ou aplicativo para manter o controle das finanças e registrar todas as movimentações financeiras.
+Monitore regularmente: Faça revisões periódicas do seu orçamento para garantir que ele continue equilibrado e ajuste-o sempre que necessário.
+Crie uma reserva de emergência: É importante ter dinheiro guardado para imprevistos, como uma reserva de emergência, para garantir segurança em momentos de instabilidade
+
+Tabelas:
+custos
+. id_custos
+. fixos
+. semi-fixos
+. variaveis
+
+categoriascustos
+. id_user
+. id_categoriacustos
+. id_custos
+. categoriacustos
+
+despesas
+. id_user
+. id_categoria
+. valor
+. data
+. obs
+
+categoriasreceitas
+. id_user
+. id_categoriareceitas
+. categoriareceitas
+
+receitas
+. id_user
+. id_categoriareceitas
+. valor
+. data
+. obs
+
+perfis
+. id_pefil
+. perfil
+
+usersperfis
+. id_user
+. id_perfil
+
+orcamentocategorias
+. id_user
+. id_categoriacustos
+. valor
+. ano
+. mes
+
+projetos
+. id_user
+. id_projeto
+. nomeprojeto
+. valor
+. obs
+. data_criacao
+. data_fim
+
+investimentoprojeto
+. id_user
+. id_projeto
+. valor
+. data

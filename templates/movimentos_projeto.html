@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Movimentos do Projeto</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Projeto</th>
+        <th>Valor (€)</th>
+        <th>Data</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for movimento in movimentos %}
+      <tr>
+        <td>{{ movimento.projeto }}</td>
+        <td>{{ "%.2f"|format(movimento.valor) }}</td>
+        <td>{{ movimento.data_movimento.strftime("%d-%m-%Y %H:%M") }}</td>
+        <td>
+            <a href="{{ url_for('editar_movimento', id_movimento=movimento.id_movimento) }}" class="btn btn-warning btn-sm">Editar</a>
+            <form action="{{ url_for('eliminar_movimento', id_movimento=movimento.id_movimento) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Eliminar este movimento?');">Eliminar</button>
+            </form>
+        </td>
+
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Ainda não existem movimentos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{{ url_for('projetos') }}" class="btn btn-secondary">Voltar</a>
+{% endblock %}

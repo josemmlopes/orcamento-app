@@ -1,0 +1,26 @@
+/* Estilo para o menu lateral */
+.nav-item {
+  margin-bottom: 10px;
+}
+
+/* Estilo para os links do menu */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+  background-color: #444;
+}
+
+/* Linha divisória entre itens */
+.divisoria {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 8px 0;
+  opacity: 0.5;
+}

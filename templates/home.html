@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Bem-vindo à aplicação de Orçamento!</h2>
+  {% if current_user.is_authenticated %}
+    <p>Está autenticado como <strong>{{ current_user.username }}</strong>.</p>
+  {% else %}
+    <p>Por favor faça login ou registe-se.</p>
+  {% endif %}
+{% endblock %}

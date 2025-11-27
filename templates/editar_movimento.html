@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Editar Movimento</h1>
+  <form method="POST">
+    <div class="form-group mb-3">
+      <label for="valor">Valor (€):</label>
+      <input type="number" step="0.01" name="valor" id="valor" class="form-control" value="{{ movimento.valor }}" required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="data_movimento">Data:</label>
+      <input type="datetime-local" name="data_movimento" id="data_movimento"
+             class="form-control"
+             value="{{ movimento.data_movimento.strftime('%Y-%m-%dT%H:%M') }}">
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar Alterações</button>
+    <a href="{{ url_for('movimentos_projeto', id_projeto=movimento.id_projeto) }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

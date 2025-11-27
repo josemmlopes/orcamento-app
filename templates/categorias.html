@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Gestão de Categorias</h1>
+  <a href="{{ url_for('adicionar_categoria') }}" class="btn btn-primary mb-3">Adicionar Nova Categoria</a>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Tipo</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for categoria in categorias %}
+      <tr>
+        <td>{{ categoria.nome }}</td>
+        <td class="text-capitalize">{{ categoria.tipo }}</td>
+        <td>
+          {% if categoria.id_utilizador|int == current_user.id|int %}
+            <a href="{{ url_for('editar_categoria', id_categoria=categoria.id_categoria) }}" class="btn btn-warning btn-sm">Editar</a>
+            <form action="{{ url_for('eliminar_categoria', id_categoria=categoria.id_categoria) }}" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Eliminar esta categoria?');">Eliminar</button>
+            </form>
+          {% else %}
+            <span class="text-muted">Categoria padrão</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3">Ainda não existem categorias.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

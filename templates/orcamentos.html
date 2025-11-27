@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Gestão de Orçamentos</h1>
+  <a href="{{ url_for('adicionar_orcamento') }}" class="btn btn-primary mb-3">Adicionar Novo Orçamento</a>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Categoria</th>
+        <th>Ano</th>
+        <th>Mês</th>
+        <th>Valor (€)</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for orcamento in orcamentos %}
+      <tr>
+        <td>{{ orcamento.categoria }}</td>
+        <td>{{ orcamento.ano }}</td>
+        <td>
+          {% set meses = {
+            1: 'Janeiro', 2: 'Fevereiro', 3: 'Março', 4: 'Abril',
+            5: 'Maio', 6: 'Junho', 7: 'Julho', 8: 'Agosto',
+            9: 'Setembro', 10: 'Outubro', 11: 'Novembro', 12: 'Dezembro'
+          } %}
+          {{ meses[orcamento.mes_numero] }}
+        </td>
+
+        <td>{{ "%.2f"|format(orcamento.valor) }}</td>
+        <td>
+          <a href="{{ url_for('editar_orcamento', id_orcamento=orcamento.id_orcamento) }}" class="btn btn-warning btn-sm">Editar</a>
+          <form action="{{ url_for('eliminar_orcamento', id_orcamento=orcamento.id_orcamento) }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Eliminar este orçamento?');">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">Ainda não existem orçamentos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Editar Categoria</h1>
+  <form method="POST">
+    <div class="form-group mb-3">
+      <label for="nome">Nome da Categoria:</label>
+      <input type="text" name="nome" id="nome" class="form-control" value="{{ categoria.nome }}" required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="tipo">Tipo:</label>
+      <select name="tipo" id="tipo" class="form-select" required>
+        <option value="fixa" {% if categoria.tipo == 'fixa' %}selected{% endif %}>Fixa</option>
+        <option value="semifixa" {% if categoria.tipo == 'semifixa' %}selected{% endif %}>Semifixa</option>
+        <option value="variavel" {% if categoria.tipo == 'variavel' %}selected{% endif %}>Variável</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn_success">Guardar Alterações</button>
+    <a href="{{ url_for('categorias') }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

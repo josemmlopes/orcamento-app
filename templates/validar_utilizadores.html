@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Validar Utilizadores</h2>
+<form method="POST">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Validado</th>
+        <th>Selecionar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in utilizadores %}
+      <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ '✅' if u.validado else '❌' }}</td>
+        <td>
+          {% if not u.validado %}
+            <input type="checkbox" name="validar" value="{{ u.id_user }}">
+          {% else %}
+            <span class="text-muted">Já validado</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-success">Validar Selecionados</button>
+</form>
+{% endblock %}
